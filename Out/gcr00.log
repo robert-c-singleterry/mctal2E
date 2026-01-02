@@ -1,0 +1,33 @@
+Reading tally base:         0
+Male   effective.dat file (organ weights): Data/male.dat
+Female effective.dat file (organ weights): Data/female.dat
+ 
+Gender   Organ Name      E Mean (mSv)     E STD             Gender   Organ Name      E Mean (mSv)     E STD
+Male           Total     1.8268810E+00  3.0647332E-04       Female         Total     1.8199283E+00  4.0704924E-04
+Male           Adrenals  4.7559203E-03  7.4149923E-06       Female         Adrenals  4.3247221E-03  7.8076696E-06
+Male           BFO       9.4478752E-01  1.5648537E-04       Female         BFO       9.4318320E-01  1.5996997E-04
+Male           Bladder   4.3451149E-02  4.3213837E-05       Female         Bladder   4.4920382E-02  4.3402272E-05
+Male           Bone      7.9946918E-02  1.5224981E-05       Female         Bone      7.9371382E-02  1.5162347E-05
+Male           Brain     4.9668890E-03  2.9506943E-06       Female         Brain     4.4000191E-03  2.8440184E-06
+Male           Breast    4.6143509E-02  6.6684669E-05       Female         Breast    4.5783289E-02  3.3982882E-05
+Male           Colon     1.0986342E-01  6.5803324E-05       Female         Colon     1.0919312E-01  6.4271550E-05
+Male           Esophagu  4.3076287E-02  4.6043234E-05       Female         Esophagu  4.3629880E-02  5.0495867E-05
+Male           Heart     0.0000000E+00  0.0000000E+00       Female         Heart     0.0000000E+00  0.0000000E+00
+Male           Hippocam  0.0000000E+00  0.0000000E+00       Female         Hippocam  0.0000000E+00  0.0000000E+00
+Male           Kidneys   4.8303876E-03  2.8999660E-06       Female         Kidneys   4.2952631E-03  2.5570515E-06
+Male           Lens      0.0000000E+00  0.0000000E+00       Female         Lens      0.0000000E+00  0.0000000E+00
+Male           Liver     4.3548861E-02  2.2136118E-05       Female         Liver     4.3506722E-02  2.2873266E-05
+Male           Lungs     1.0583029E-01  5.4529512E-05       Female         Lungs     1.0602929E-01  5.7490798E-05
+Male           Muscle    3.9650662E-02  7.9962378E-06       Female         Muscle    3.5322884E-02  6.9667956E-06
+Male           Pancreas  4.7864069E-03  3.5060375E-06       Female         Ovaries   1.7807673E-01  3.3858224E-04
+Male           Prostate  0.0000000E+00  0.0000000E+00       Female         Pancreas  4.2963117E-03  3.1730991E-06
+Male           Retina    0.0000000E+00  0.0000000E+00       Female         Retina    0.0000000E+00  0.0000000E+00
+Male           Salivary  0.0000000E+00  0.0000000E+00       Female         Salivary  0.0000000E+00  0.0000000E+00
+Male           Skin      9.2064512E-03  6.6853858E-06       Female         Skin      9.1559218E-03  6.8557049E-06
+Male           Small_In  4.8331117E-03  2.5999017E-06       Female         Small_In  4.3397722E-03  2.3227971E-06
+Male           Spleen    4.7840971E-03  3.8010713E-06       Female         Spleen    4.3277923E-03  3.5358758E-06
+Male           Stomach   1.0472355E-01  7.4158496E-05       Female         Stomach   1.0460624E-01  7.5106548E-05
+Male           Testes    1.7815012E-01  2.0586700E-04       Female         Thymus    4.2968633E-03  6.3722896E-06
+Male           Thymus    4.8534308E-03  7.8296342E-06       Female         Thyroid   4.2489288E-02  7.6079179E-05
+Male           Thyroid   4.4692051E-02  6.9443331E-05       Female         Trachea   0.0000000E+00  0.0000000E+00
+Male           Trachea   0.0000000E+00  0.0000000E+00       Female         Uterus    4.3792229E-03  3.8076278E-06

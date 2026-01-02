@@ -1,0 +1,17 @@
+name = "mctal2E"
+version = "0.0.1"
+license = "FREE"
+author = ["Robert Singleterry"]
+maintainer = "robert.c.singleterry@gmail.com"
+copyright = "2024 Robert Singleterry"
+
+[[executable]]
+name = "mctal2E"
+source-dir = "app"
+main = "mctal2E.f90"
+
+[dependencies]
+kind_parameters  = { git = "git@gitlab.larc.nasa.gov:singleterry/kind_parameters.git"  }
+cla              = { git = "git@gitlab.larc.nasa.gov:singleterry/cla.git"              }
+E_data           = { git = "git@gitlab.larc.nasa.gov:singleterry/e_data.git"           }
+sato_coeff_data  = { git = "git@gitlab.larc.nasa.gov:singleterry/sato_coeff_data.git"  }
