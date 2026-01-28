@@ -90,17 +90,28 @@ Program mctal2e
 ! Generate Effective dose data
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !
-  Call EFFD%Generate_Data ( DIR, FILE, EFFFILE, tally, debug )
+  If ( EFFD%Generate_Data ( DIR, FILE, EFFFILE, tally, debug ) ) Then
 !
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-! Write out the data
+! If successful, write out the data
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !
-  Write (*,*)
-  Write (*,1)
-  Do organ = 0, EFFD%get_Number_Organs()
-     Write (*,2) ( EFFD%get_Gender_Name(gender), EFFD%get_Organ_Name(organ,gender), EFFD%get_E_Mean(organ,gender), EFFD%get_E_STD(organ,gender), gender=1,EFFD%get_Number_Genders() )
-  End Do
+     Write (*,*)
+     Write (*,1)
+     Do organ = 0, EFFD%get_Number_Organs()
+        Write (*,2) ( EFFD%get_Gender_Name(gender), EFFD%get_Organ_Name(organ,gender), EFFD%get_E_Mean(organ,gender), EFFD%get_E_STD(organ,gender), gender=1,EFFD%get_Number_Genders() )
+     End Do
+!
+  Else
+!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+! If unsuccessful, write out an error
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!
+     Write (*,*) 'An error occurred EFFD%Generate_Data - Abort mctal2E'
+     Error Stop "Program Abort"
+!
+  End If
 !
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 ! Format Statements

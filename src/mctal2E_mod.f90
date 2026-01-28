@@ -43,14 +43,15 @@ Module mctal2E_mod
 !
 !
 !
-     Module Subroutine Generate_Data ( EFFD, DIR, FILE, EFFFILE, Base_Tally, debug )
+     Module Function Generate_Data ( EFFD, DIR, FILE, EFFFILE, Base_Tally, debug ) Result ( Success )
        Implicit None
        Class ( MCTAL2E_Data ),                      Intent(inout) :: EFFD
        Character(LEN=*),                            Intent(in)    :: DIR, FILE
        Character(LEN=*), Allocatable, Dimension(:), Intent(in)    :: EFFFILE
        Integer(KIND=ikind),                         Intent(in)    :: Base_Tally
        Logical,                                     Intent(in)    :: debug
-     End Subroutine Generate_Data
+       Logical                                                    :: Success
+     End Function Generate_Data
 !
 !
 !

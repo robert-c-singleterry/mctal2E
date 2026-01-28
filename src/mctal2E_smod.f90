@@ -21,37 +21,47 @@ Contains
      Type ( H_Data )     :: HD
      Type ( E_Data )     :: ED
 !
+     Success = .false.
+!
      Call CD%Get_Coeff_Data ( DIR,                      debug )
      Call MD%Get_MCNP_Data  ( FILE, CD,     Base_Tally, debug )
-     Call HD%Generate_Data  (       CD, MD                    )
-     Call ED%Generate_Data  (       CD,     HD, EFFFILE       )
 !
-     EFFD%Number_Genders = CD%get_Number_Genders()
-     EFFD%Number_Organs  = ED%get_Number_Eff_Organs()
+     If ( HD%Generate_Data  ( DIR, FILE, Base_Tally, debug )  .and.  ED%Generate_Data  ( DIR, FILE, EFFFILE, Base_Tally, debug ) ) Then
 !
-     Allocate ( EFFD%Gender_Name(EFFD%get_Number_Genders()) )
-     Do gender = 1, EFFD%get_Number_Genders()
-        EFFD%Gender_Name(gender) = CD%get_Gender_Name(gender)
-     End Do
+        EFFD%Number_Genders = CD%get_Number_Genders()
+        EFFD%Number_Organs  = ED%get_Number_Eff_Organs()
 !
-     Allocate ( EFFD%Organ_Name(0:EFFD%get_Number_Organs(),EFFD%get_Number_Genders()) )
-     Do gender = 1, EFFD%get_Number_Genders()
-        EFFD%Organ_Name(0,gender) = 'Total '
-        Do organ = 1, EFFD%get_Number_Organs()
-           EFFD%Organ_Name(organ,gender) = ED%get_Eff_Organ_Name(organ,gender)
+        Allocate ( EFFD%Gender_Name(EFFD%get_Number_Genders()) )
+        Do gender = 1, EFFD%get_Number_Genders()
+           EFFD%Gender_Name(gender) = CD%get_Gender_Name(gender)
         End Do
-     End Do
 !
-     Allocate ( EFFD%E_Mean(0:EFFD%get_Number_Organs(),EFFD%get_Number_Genders()) )
-     Allocate ( EFFD%E_STD (0:EFFD%get_Number_Organs(),EFFD%get_Number_Genders()) )
-     Do gender = 1, EFFD%get_Number_Genders()
-        EFFD%E_Mean(0,gender) = p2m * ED%get_E_Mean(gender)
-        EFFD%E_STD (0,gender) = p2m * ED%get_E_STD (gender)
-        Do organ = 1, EFFD%get_Number_Organs()
-           EFFD%E_Mean(organ,gender) = p2m * ED%get_E_Organ_Mean(organ,gender)
-           EFFD%E_STD (organ,gender) = p2m * ED%get_E_Organ_STD (organ,gender)
+        Allocate ( EFFD%Organ_Name(0:EFFD%get_Number_Organs(),EFFD%get_Number_Genders()) )
+        Do gender = 1, EFFD%get_Number_Genders()
+           EFFD%Organ_Name(0,gender) = 'Total '
+           Do organ = 1, EFFD%get_Number_Organs()
+              EFFD%Organ_Name(organ,gender) = ED%get_Eff_Organ_Name(organ,gender)
+           End Do
         End Do
-     End Do
+!
+        Allocate ( EFFD%E_Mean(0:EFFD%get_Number_Organs(),EFFD%get_Number_Genders()) )
+        Allocate ( EFFD%E_STD (0:EFFD%get_Number_Organs(),EFFD%get_Number_Genders()) )
+        Do gender = 1, EFFD%get_Number_Genders()
+           EFFD%E_Mean(0,gender) = p2m * ED%get_E_Mean(gender)
+           EFFD%E_STD (0,gender) = p2m * ED%get_E_STD (gender)
+           Do organ = 1, EFFD%get_Number_Organs()
+              EFFD%E_Mean(organ,gender) = p2m * ED%get_E_Organ_Mean(organ,gender)
+              EFFD%E_STD (organ,gender) = p2m * ED%get_E_Organ_STD (organ,gender)
+           End Do
+        End Do
+!
+        Success = .true.
+!
+     Else
+!
+        Write (*,*) 'HD%Generate_Data or ED%Generate_Data Error'
+!
+     End If
 !
   End Procedure Generate_Data
 !
