@@ -23,8 +23,8 @@ Contains
 !
      Success = .false.
 !
-     Call CD%Get_Coeff_Data ( DIR,                      debug )
-     Call MD%Get_MCNP_Data  ( FILE, CD,     Base_Tally, debug )
+     Call CD%Get_Coeff_Data ( DIR,                   debug )
+     Call MD%Get_MCNP_Data  ( FILE,      Base_Tally, debug )
 !
      If ( HD%Generate_Data  ( DIR, FILE, Base_Tally, debug )  .and.  ED%Generate_Data  ( DIR, FILE, EFFFILE, Base_Tally, debug ) ) Then
 !
